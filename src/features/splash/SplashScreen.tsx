@@ -12,6 +12,7 @@ import styles from './SplashScreen.module.css'
 
 const loadEnvelopeCanvas = () => import('./scene/EnvelopeCanvas')
 const EnvelopeCanvas = lazy(loadEnvelopeCanvas)
+const GlitterOverlay = lazy(() => import('./overlay/GlitterOverlay'))
 
 /** Fonts drawn on the card canvas: must be loaded before the texture is created. */
 const CARD_FONTS = ['400 132px "Pinyon Script"', '400 50px "Cormorant Garamond"'] as const
@@ -127,6 +128,17 @@ export function SplashScreen({ onFinish }: SplashScreenProps) {
 
       {/* Screen-space spotlight: dark warm edges framing the envelope, independent of camera zoom */}
       <div className={styles.vignette} aria-hidden="true" />
+
+      {/* Glitter on the dark edges: above the vignette, or its multiply would darken every glint */}
+      {fontsReady && !webglFailed && (
+        <div className={styles.glitter} aria-hidden="true">
+          <ErrorBoundary fallback={null}>
+            <Suspense fallback={null}>
+              <GlitterOverlay phase={phase} animated={!reducedMotion} />
+            </Suspense>
+          </ErrorBoundary>
+        </div>
+      )}
 
       <button type="button" className={styles.hitArea} onClick={open} disabled={!canOpen} aria-label="Apri l’invito" />
 

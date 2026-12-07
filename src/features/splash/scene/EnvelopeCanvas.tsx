@@ -5,6 +5,7 @@ import { applyIntroStart } from './animation/timelines'
 import { Backdrop } from './Backdrop'
 import { CameraRig } from './CameraRig'
 import { Butterflies } from './effects/Butterflies'
+import { GlitterShower } from './effects/GlitterShower'
 import { LightEffects } from './effects/LightEffects'
 import { GoldenDust, Petals, SparkBurst } from './effects/Particles'
 import { Envelope } from './Envelope'
@@ -30,8 +31,8 @@ function ReadySignal({ onReady }: { onReady: () => void }) {
 function particleBudget() {
   const compact = window.matchMedia('(max-width: 768px)').matches
   return compact
-    ? { dust: 40, sparks: 70, petals: 18, butterflies: 3 }
-    : { dust: 80, sparks: 140, petals: 30, butterflies: 4 }
+    ? { dust: 50, sparks: 70, petals: 22, butterflies: 8, butterflyTrail: 16, glitter: 1800 }
+    : { dust: 100, sparks: 140, petals: 36, butterflies: 14, butterflyTrail: 20, glitter: 3200 }
 }
 
 /**
@@ -63,7 +64,7 @@ export default function EnvelopeCanvas({
     >
       <color attach="background" args={['#FFF9F0']} />
       <CameraRig anim={anim} />
-      <Backdrop />
+      <Backdrop animated={!reducedMotion} />
       <Suspense fallback={null}>
         <Envelope anim={anim} />
         <LightEffects anim={anim} animated={!reducedMotion} />
@@ -72,7 +73,8 @@ export default function EnvelopeCanvas({
           <>
             <SparkBurst anim={anim} count={budget.sparks} />
             <Petals anim={anim} count={budget.petals} />
-            <Butterflies anim={anim} count={budget.butterflies} />
+            <Butterflies anim={anim} count={budget.butterflies} trail={budget.butterflyTrail} />
+            <GlitterShower anim={anim} count={budget.glitter} />
           </>
         )}
         <OpeningDirector

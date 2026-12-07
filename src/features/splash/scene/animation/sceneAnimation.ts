@@ -36,6 +36,8 @@ export interface SceneAnimation {
   burst: number
   petals: number
   butterflies: number
+  /** Glitter released by the envelope: from the seal breaking to the last falling fleck. */
+  glitter: number
   /** Ambient golden dust opacity. */
   dust: number
 }
@@ -52,6 +54,7 @@ export function createSceneAnimation(): SceneAnimation {
     burst: 0,
     petals: 0,
     butterflies: 0,
+    glitter: 0,
     dust: 1,
   }
 }

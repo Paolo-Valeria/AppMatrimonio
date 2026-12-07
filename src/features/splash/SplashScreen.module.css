@@ -75,6 +75,12 @@
   opacity: 0;
 }
 
+.glitter {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
 /* Full-screen tap target: the whole envelope (and around it) opens the invitation. */
 .hitArea {
   position: absolute;

@@ -58,7 +58,9 @@ export function buildOpeningTimeline(anim: SceneAnimation) {
   tl.to(anim.card, { swing: 1, duration: 1.8, ease: 'sine.inOut' }, 1.75)
   tl.to(anim, { burst: 1, duration: 2.6, ease: 'power2.out' }, 1.7)
   tl.to(anim, { petals: 1, duration: 3.8, ease: 'none' }, 1.6)
-  tl.to(anim, { butterflies: 1, duration: 4.2, ease: 'none' }, 2)
+  tl.to(anim, { butterflies: 1, duration: 4.4, ease: 'none' }, 1.9)
+  // Glitter: a puff as the seal breaks, then a fountain rising with the card.
+  tl.to(anim, { glitter: 1, duration: 5.4, ease: 'none' }, 0.2)
 
   // Camera dives toward the card; the monogram appears.
   tl.to(anim.camera, { focus: 1, tilt: 0, roll: 0, duration: 1.9 }, 2.4)
