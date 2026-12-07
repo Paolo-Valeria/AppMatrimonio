@@ -1,0 +1,211 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+}
+
+.staticEnvelope {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: var(--space-8);
+}
+
+/*
+ * Spotlight vignette: warm near-black edges give the ivory scene depth and
+ * contrast. Oversized so the slow "breathing" scale never reveals its border.
+ */
+.vignette {
+  position: absolute;
+  inset: -6%;
+  pointer-events: none;
+  /*
+   * Multiply keeps the darkness warm: ivory × brown = rich brown-black,
+   * whereas a plain black overlay turns ivory into a dull grey.
+   */
+  mix-blend-mode: multiply;
+  background: radial-gradient(
+    var(--vignette-shape, ellipse) at 50% 48%,
+    rgb(255 255 255) var(--vignette-clear, 38%),
+    rgb(150 112 72) var(--vignette-mid, 58%),
+    rgb(62 40 20) var(--vignette-dark, 78%),
+    rgb(24 15 7) var(--vignette-edge, 98%)
+  );
+  animation: vignette-breathe 7s ease-in-out infinite;
+  transition: opacity 1.4s var(--ease-out-soft);
+}
+
+/*
+ * Portrait phones: the envelope spans most of the width. A wider, flatter
+ * ellipse keeps its sides lit without a bright halo above and below it.
+ */
+@media (max-aspect-ratio: 4 / 5) {
+  .vignette {
+    --vignette-shape: ellipse 72% 50%;
+    --vignette-clear: 58%;
+    --vignette-mid: 82%;
+    --vignette-dark: 104%;
+    --vignette-edge: 130%;
+  }
+}
+
+@keyframes vignette-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+/* The light opens up as the envelope opens, then gives way to the ivory site. */
+.splash[data-phase='opening'] .vignette {
+  opacity: 0.55;
+}
+
+.splash[data-phase='exiting'] .vignette {
+  opacity: 0;
+}
+
+/* Full-screen tap target: the whole envelope (and around it) opens the invitation. */
+.hitArea {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hitArea:disabled {
+  cursor: default;
+}
+
+.hitArea:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: -12px;
+}
+
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: max(var(--space-8), env(safe-area-inset-bottom));
+  translate: -50% 0;
+  margin: 0;
+  font-size: var(--text-sm);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  /* Sits on the dark vignette: light champagne with a soft shadow for legibility */
+  color: var(--color-champagne);
+  text-shadow: 0 1px 12px rgb(16 12 8 / 0.8);
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out-soft);
+  pointer-events: none;
+}
+
+/* Hint appears once the camera has settled, and leaves as soon as the envelope opens. */
+.splash[data-phase='idle'] .hint {
+  opacity: 0.85;
+  transition-duration: 1.2s;
+  animation: hint-pulse 3.2s ease-in-out 1.2s infinite;
+}
+
+@keyframes hint-pulse {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.skip {
+  position: absolute;
+  top: max(var(--space-4), env(safe-area-inset-top));
+  right: max(var(--space-4), env(safe-area-inset-right));
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-champagne);
+  background: rgb(26 19 13 / 0.35);
+  border: 1px solid rgb(197 160 89 / 0.55);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  transition:
+    opacity var(--duration-base) var(--ease-out-soft),
+    background-color var(--duration-fast),
+    border-color var(--duration-fast);
+}
+
+.skip:hover {
+  background: rgb(26 19 13 / 0.6);
+  border-color: var(--color-gold);
+}
+
+.skip:focus-visible {
+  outline-color: var(--color-champagne);
+}
+
+.skip:active {
+  transform: scale(0.97);
+}
+
+.skip:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loader {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--color-bg);
+  transition:
+    opacity 900ms var(--ease-out-soft),
+    visibility 900ms;
+}
+
+.loader[data-hidden='true'] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loaderMonogram {
+  width: min(56vw, 320px);
+  animation: breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Ivory veil the splash fades into before handing over to the site. */
+.veil {
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);
+  opacity: 0;
+  pointer-events: none;
+}

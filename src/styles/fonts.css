@@ -1,0 +1,5 @@
+/* Self-hosted fonts (no Google Fonts CDN → no third-party requests, GDPR-friendly). Provisional choice. */
+@import '@fontsource/cormorant-garamond/400.css';
+@import '@fontsource/cormorant-garamond/400-italic.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/pinyon-script/400.css';

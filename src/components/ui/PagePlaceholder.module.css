@@ -1,0 +1,22 @@
+.page {
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-6);
+  padding: var(--space-16) var(--space-6);
+  text-align: center;
+}
+
+.title {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: var(--text-xl);
+  color: var(--color-gold);
+}
+
+.back {
+  color: var(--color-bronze);
+  text-underline-offset: 0.3em;
+  text-decoration-color: var(--color-gold);
+}

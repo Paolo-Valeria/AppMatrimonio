@@ -1,0 +1,55 @@
+/*
+ * Design tokens — single source of truth for the visual identity.
+ * Palette from the couple's brief; typography and scales are PROVISIONAL
+ * until the design direction is approved.
+ */
+:root {
+  /* Palette (brief) */
+  --color-ivory: #fff9f0;          /* background — avorio perlato */
+  --color-bronze: #8a7048;         /* text — bronzo dorato */
+  --color-champagne: #f1e5cf;      /* secondary — champagne chiaro */
+  --color-gold: #c5a059;           /* details, decorations — oro */
+  --color-champagne-gold: #e1cba5; /* accent — champagne dorato */
+
+  /* Semantic roles */
+  --color-bg: var(--color-ivory);
+  --color-surface: var(--color-champagne);
+  --color-text: var(--color-bronze);
+  --color-accent: var(--color-gold);
+  --color-focus: var(--color-bronze);
+
+  /* Typography (provisional) */
+  --font-script: 'Pinyon Script', 'Snell Roundhand', cursive;
+  --font-serif: 'Cormorant Garamond', 'Times New Roman', serif;
+
+  /* Fluid type scale: min @ 360px → max @ 1440px viewport */
+  --text-sm: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
+  --text-base: clamp(1.1rem, 1.02rem + 0.35vw, 1.3rem);
+  --text-lg: clamp(1.35rem, 1.2rem + 0.6vw, 1.75rem);
+  --text-xl: clamp(1.8rem, 1.5rem + 1.3vw, 2.75rem);
+  --text-display: clamp(3.25rem, 2.4rem + 4vw, 6.5rem);
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* Shape & depth */
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --shadow-paper: 0 1px 2px rgb(138 112 72 / 0.08), 0 12px 32px -8px rgb(138 112 72 / 0.18);
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-base: 400ms;
+
+  /* Layout */
+  --content-width: 68rem;
+}
