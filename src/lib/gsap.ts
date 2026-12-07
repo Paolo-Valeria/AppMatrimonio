@@ -4,7 +4,8 @@
  */
 import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-gsap.registerPlugin(useGSAP)
+gsap.registerPlugin(useGSAP, ScrollTrigger)
 
-export { gsap, useGSAP }
+export { gsap, ScrollTrigger, useGSAP }

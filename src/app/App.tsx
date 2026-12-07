@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { HomePlaceholder } from '../features/home/HomePlaceholder'
+import { HomePage } from '../features/home/HomePage'
 import { SplashScreen } from '../features/splash/SplashScreen'
 
 type Stage = 'splash' | 'site'
@@ -19,6 +19,6 @@ export function App() {
   return stage === 'splash' ? (
     <SplashScreen onFinish={showSite} />
   ) : (
-    <HomePlaceholder onReplayOpening={replayOpening} />
+    <HomePage onReplayOpening={replayOpening} />
   )
 }

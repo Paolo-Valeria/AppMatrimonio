@@ -1,0 +1,12 @@
+/* Fixed glitter layer behind everything; the content scrolls over it. */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}

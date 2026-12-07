@@ -1,0 +1,351 @@
+/* ---------- Common ---------- */
+.section {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-12);
+  width: min(100%, var(--content-width));
+  margin: 0 auto;
+  padding: var(--space-24) var(--space-6);
+  scroll-margin-top: 64px;
+}
+
+.paragraph {
+  font-size: var(--text-base);
+  line-height: 1.7;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--color-champagne);
+  text-align: center;
+  background: rgb(30 20 10);
+}
+
+.heroMedia {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.heroMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 30% 50%;
+  transform-origin: 40% 40%;
+}
+
+/* Warm darkening: names readable over the sunset, edges framed like the splash. */
+.heroMedia::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgb(30 18 8 / 0.15), rgb(30 18 8 / 0.65) 75%),
+    linear-gradient(180deg, rgb(30 18 8 / 0.35), transparent 30%, transparent 60%, rgb(30 18 8 / 0.8));
+}
+
+.heroContent {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  max-width: 44rem;
+  padding: 96px var(--space-6) var(--space-24);
+}
+
+.heroMonogram {
+  width: min(52vw, 260px);
+  height: auto;
+  filter: drop-shadow(0 6px 24px rgb(0 0 0 / 0.45));
+}
+
+.heroNames {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: var(--text-display);
+  line-height: 1.1;
+  color: #f3dfae;
+  text-shadow:
+    0 2px 18px rgb(0 0 0 / 0.55),
+    0 0 40px rgb(197 160 89 / 0.45);
+}
+
+.heroNames:focus {
+  outline: none;
+}
+
+.heroDate {
+  font-size: var(--text-lg);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 0.6);
+}
+
+.heroDate span {
+  font-size: 0.5em;
+  color: var(--color-gold);
+}
+
+.heroQuote {
+  max-width: 34rem;
+  font-style: italic;
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 0.7);
+}
+
+.scrollCue {
+  position: absolute;
+  bottom: var(--space-6);
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 64px;
+  padding: 0;
+  background: none;
+  border: none;
+  transform: translateX(-50%);
+  cursor: pointer;
+}
+
+.scrollLine {
+  position: relative;
+  width: 1px;
+  height: 52px;
+  overflow: hidden;
+  background: rgb(241 229 207 / 0.3);
+}
+
+.scrollLine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, var(--color-gold));
+  animation: scroll-cue 2.2s var(--ease-out-soft) infinite;
+}
+
+@keyframes scroll-cue {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+/* ---------- Welcome ---------- */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(var(--space-8), 6vw, var(--space-24));
+  width: 100%;
+}
+
+.splitPhoto {
+  aspect-ratio: 4 / 5;
+}
+
+.letter {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.signature {
+  font-style: italic;
+  font-size: var(--text-lg);
+}
+
+.signatureNames {
+  font-family: var(--font-script);
+  font-style: normal;
+  font-size: var(--text-xl);
+  color: var(--color-gold);
+}
+
+/* ---------- Venues ---------- */
+.venueCard {
+  width: min(100%, 40rem);
+  text-align: center;
+  justify-items: center;
+}
+
+.venueTime {
+  font-size: clamp(2.6rem, 2rem + 3vw, 4rem);
+  line-height: 1;
+  font-weight: 500;
+  color: var(--color-gold);
+}
+
+.venueTimeLabel {
+  font-size: 0.35em;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.venueAddress {
+  display: grid;
+  gap: var(--space-1);
+  font-style: normal;
+  font-size: var(--text-base);
+}
+
+.venueAddress strong {
+  font-weight: 600;
+  font-size: var(--text-lg);
+}
+
+.venueCard .paragraph,
+.textCard .paragraph {
+  max-width: 34rem;
+}
+
+/* ---------- Photo band ---------- */
+.photoBand {
+  width: min(100% - 2 * var(--space-6), 80rem);
+  margin: var(--space-12) auto;
+}
+
+.photoBandFrame {
+  aspect-ratio: 21 / 9;
+}
+
+/* ---------- Text cards ---------- */
+.textCard {
+  width: min(100%, 42rem);
+  text-align: center;
+  justify-items: center;
+}
+
+.deadline {
+  font-size: var(--text-sm);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.comingSoon {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+}
+
+.comingSoon [aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.comingSoonNote {
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.iban {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-6);
+  background: rgb(241 229 207 / 0.6);
+  border: 1px dashed var(--color-gold);
+  border-radius: var(--radius-md);
+}
+
+.ibanLabel {
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  color: var(--color-gold);
+}
+
+.ibanValue {
+  font-size: var(--text-base);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  word-break: break-word;
+}
+
+/* ---------- Closing ---------- */
+.closing {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-6);
+  padding: var(--space-24) var(--space-6) var(--space-16);
+  text-align: center;
+  color: var(--color-champagne);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(197 160 89 / 0.28), transparent 60%),
+    rgb(26 18 10 / 0.97);
+  box-shadow: inset 0 1px 0 rgb(197 160 89 / 0.5);
+}
+
+.closingMonogram {
+  width: min(50vw, 220px);
+  height: auto;
+}
+
+.closingText {
+  max-width: 36rem;
+  font-size: var(--text-lg);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.closingSignature {
+  font-size: var(--text-lg);
+  font-style: italic;
+}
+
+.closingNames {
+  font-family: var(--font-script);
+  font-style: normal;
+  font-size: var(--text-display);
+  line-height: 1.2;
+  color: #f3dfae;
+}
+
+.closingDate {
+  letter-spacing: 0.4em;
+  color: var(--color-gold);
+}
+
+.closing button {
+  color: var(--color-champagne);
+  background: transparent;
+}
+
+.closing button:hover,
+.closing button:focus-visible {
+  color: rgb(26 18 10);
+  background: var(--color-champagne-gold);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 760px) {
+  .section {
+    padding: var(--space-16) var(--space-4);
+    gap: var(--space-8);
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .splitPhoto {
+    aspect-ratio: 4 / 3;
+  }
+
+  .photoBandFrame {
+    aspect-ratio: 4 / 5;
+  }
+
+  /* Portrait crop: keep the kiss in frame. */
+  .heroMedia img {
+    object-position: 21% 50%;
+  }
+}

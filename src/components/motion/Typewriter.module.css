@@ -1,0 +1,29 @@
+.box {
+  position: relative;
+  display: inline;
+}
+
+/* A word never breaks across lines while being typed. */
+.word {
+  white-space: nowrap;
+}
+
+.caret {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  background: linear-gradient(var(--color-champagne-gold), var(--color-gold));
+  box-shadow: 0 0 8px rgb(197 160 89 / 0.8);
+  opacity: 0;
+  pointer-events: none;
+  animation: caret-blink 0.9s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    visibility: hidden;
+  }
+}
