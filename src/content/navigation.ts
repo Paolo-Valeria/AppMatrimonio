@@ -16,6 +16,7 @@ export type SectionId = (typeof sectionLinks)[number]['id'] | 'inizio'
 
 /** Separate pages of the site. */
 export const pageLinks = [
+  { href: pageUrl('prenotazioni/'), label: 'Prenotazioni' },
   { href: pageUrl('galleria/'), label: 'Album condiviso' },
   { href: pageUrl('donazioni/'), label: 'Donazioni' },
 ] as const

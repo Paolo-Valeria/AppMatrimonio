@@ -34,6 +34,14 @@ export function HomePage({ onReplayOpening }: HomePageProps) {
     [reducedMotion],
   )
 
+  // Arriving from another page with a section in the URL (e.g. /#rsvp): go there.
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (!id) return
+    const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }))
+    return () => cancelAnimationFrame(frame)
+  }, [])
+
   // Fonts and photos settle the layout after mount: recompute scroll trigger positions.
   useEffect(() => {
     const refresh = () => ScrollTrigger.refresh()

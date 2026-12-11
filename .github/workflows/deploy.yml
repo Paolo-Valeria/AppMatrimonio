@@ -43,8 +43,14 @@ jobs:
         id: pages
         uses: actions/configure-pages@v6
 
+      # Supabase URL and publishable key: public values (they end up in the
+      # browser), kept as repository secrets so they are not hard-coded.
+      # Settings → Secrets and variables → Actions → Secrets.
       - name: Build
         run: npm run build -- --base="${{ steps.pages.outputs.base_path }}/"
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

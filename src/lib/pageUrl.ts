@@ -6,6 +6,6 @@
  * pageUrl('')          → '/AppMatrimonio/'          (home)
  * pageUrl('galleria/') → '/AppMatrimonio/galleria/'
  */
-export function pageUrl(path: '' | 'galleria/' | 'donazioni/') {
+export function pageUrl(path: '' | 'prenotazioni/' | 'galleria/' | 'donazioni/') {
   return `${import.meta.env.BASE_URL}${path}`
 }

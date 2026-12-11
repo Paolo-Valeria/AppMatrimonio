@@ -110,7 +110,11 @@ export function SiteMenu({ open, onClose, onNavigate }: SiteMenuProps) {
         <ul className={styles.pages}>
           {pageLinks.map((link) => (
             <li key={link.href} data-menu-item="">
-              <a href={link.href} className={styles.pageLink}>
+              <a
+                href={link.href}
+                className={styles.pageLink}
+                aria-current={window.location.pathname === link.href ? 'page' : undefined}
+              >
                 {link.label}
                 <span aria-hidden="true"> ↗</span>
               </a>

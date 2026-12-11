@@ -15,6 +15,7 @@ export default defineConfig({
         main: resolve(root, 'index.html'),
         galleria: resolve(root, 'galleria/index.html'),
         donazioni: resolve(root, 'donazioni/index.html'),
+        prenotazioni: resolve(root, 'prenotazioni/index.html'),
       },
     },
   },

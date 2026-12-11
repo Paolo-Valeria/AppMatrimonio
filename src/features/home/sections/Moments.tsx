@@ -49,7 +49,11 @@ export function Rsvp() {
         <p className={styles.deadline}>
           Entro il <time dateTime={rsvp.deadline}>{deadline}</time>
         </p>
-        <ComingSoon label="Conferma la presenza" />
+        <div className={ui.buttons}>
+          <a className={ui.button} href={pageUrl('prenotazioni/')}>
+            Conferma la presenza
+          </a>
+        </div>
       </GlassCard>
     </section>
   )
