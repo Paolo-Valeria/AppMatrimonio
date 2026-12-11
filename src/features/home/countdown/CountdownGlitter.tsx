@@ -5,8 +5,8 @@ import { GLITTER_GLSL } from '../../splash/scene/effects/glitter'
 import { useDisposables } from '../../splash/scene/useDisposables'
 
 /*
- * Living gold glitter behind the countdown: a dense bed of grains on a warm
- * dark ground, glints that flash as the light drifts (and faster while the
+ * Living glitter behind the countdown: a dense bed of blue grains (with a few
+ * pearl-white ones) on a deep midnight-blue ground, glints that flash as the light drifts (and faster while the
  * guest scrolls), plus soft out-of-focus bokeh. One full-screen fragment shader.
  * The canvas only renders while the band is on screen.
  */
@@ -20,9 +20,9 @@ const fragmentShader = /* glsl */ `
 
   void main() {
     vec2 uv = gl_FragCoord.xy / uResolution;
-    // Warm espresso ground, lighter at the centre.
+    // Midnight-blue ground, a touch lighter at the centre.
     float centre = length((uv - vec2(0.5, 0.55)) * vec2(1.0, 1.4));
-    vec3 color = mix(vec3(0.24, 0.16, 0.08), vec3(0.08, 0.05, 0.025), smoothstep(0.0, 0.9, centre));
+    vec3 color = mix(vec3(0.05, 0.14, 0.38), vec3(0.01, 0.04, 0.14), smoothstep(0.0, 0.9, centre));
 
     // Light drifts with time and with the page scroll: scrolling makes the glitter flash.
     vec3 light = glitterLight(uTime + uScroll * 2.5);
@@ -38,8 +38,11 @@ const fragmentShader = /* glsl */ `
         vec4 h = hash42(id);
         float d = length(grid - (id + 0.5 + (h.xy - 0.5) * 0.6));
         if (i == 0 && j == 0) {
-          vec3 gold = mix(vec3(0.55, 0.38, 0.15), vec3(0.95, 0.8, 0.5), h.w);
-          color = mix(color, gold, smoothstep(0.5, 0.12, d) * (0.35 + 0.4 * h.z));
+          // Blue flecks, from sapphire to ice blue, a few pearl white; some cells left empty.
+          vec3 blue = mix(vec3(0.16, 0.34, 0.85), vec3(0.62, 0.78, 1.0), fract(h.w * 5.0));
+          vec3 fleck = h.w > 0.87 ? vec3(0.94, 0.96, 1.0) : blue;
+          float filled = step(0.22, fract(h.z * 7.0));
+          color = mix(color, fleck, smoothstep(0.5, 0.12, d) * (0.45 + 0.45 * h.z) * filled);
         }
         vec3 normal = normalize(vec3((h.zw - 0.5) * 1.5, 1.0));
         normal.xy += 0.05 * sin(uTime * (0.7 + h.x) + h.y * 30.0);
@@ -47,7 +50,7 @@ const fragmentShader = /* glsl */ `
         sparkle += glint * (smoothstep(0.45, 0.0, d) * 2.2 + exp(-d * d * 1.2) * 0.8);
       }
     }
-    color = mix(color, vec3(1.0, 0.96, 0.86), clamp(sparkle, 0.0, 1.0));
+    color = mix(color, vec3(0.95, 0.97, 1.0), clamp(sparkle, 0.0, 1.0));
 
     // Bokeh: large soft discs drifting slowly.
     vec2 bokehGrid = (gl_FragCoord.xy / uDpr + vec2(uTime * 6.0, uTime * 3.0)) / 90.0;
@@ -60,7 +63,7 @@ const fragmentShader = /* glsl */ `
         float d = length(bokehGrid - (id + 0.5 + (h.xy - 0.5) * 0.8)) / (0.18 + 0.3 * h.z);
         float pulse = 0.55 + 0.45 * sin(uTime * (0.6 + h.x) + h.y * 20.0);
         float disc = smoothstep(1.0, 0.82, d) * (0.6 + 0.4 * smoothstep(0.55, 0.95, d));
-        color += vec3(0.95, 0.76, 0.42) * disc * pulse * 0.16;
+        color += mix(vec3(0.45, 0.62, 1.0), vec3(0.9, 0.94, 1.0), step(0.2, h.w)) * disc * pulse * 0.17;
       }
     }
 

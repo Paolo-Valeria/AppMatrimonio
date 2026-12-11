@@ -42,7 +42,7 @@ export function SiteMenu({ open, onClose, onNavigate }: SiteMenuProps) {
         gsap.fromTo(
           items,
           { opacity: 0, y: 40, rotationX: -40, transformPerspective: 700 },
-          { opacity: 1, y: 0, rotationX: 0, duration: 0.8, ease: 'power3.out', stagger: 0.05, delay: 0.3 },
+          { opacity: 1, y: 0, rotationX: 0, transformPerspective: 700, duration: 0.8, ease: 'power3.out', stagger: 0.05, delay: 0.3 },
         )
       } else {
         gsap.to(menu, {

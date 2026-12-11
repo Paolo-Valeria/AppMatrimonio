@@ -17,12 +17,13 @@ export function RevealWords({ text, as: Tag = 'p', className, delay = 0 }: Revea
     () => {
       const mm = gsap.matchMedia()
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from(root.current!.querySelectorAll('[data-word]'), {
+        const words = root.current!.querySelectorAll('[data-word]')
+        // Perspective is set, not tweened: a tweened perspective collapses to 0 and warps the words.
+        gsap.set(words, { transformPerspective: 600, transformOrigin: '50% 100%' })
+        gsap.from(words, {
           opacity: 0,
           yPercent: 70,
           rotationX: -50,
-          transformPerspective: 600,
-          transformOrigin: '50% 100%',
           duration: 0.9,
           ease: 'power3.out',
           stagger: 0.028,
