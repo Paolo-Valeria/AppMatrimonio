@@ -21,3 +21,19 @@ export function getSupabase(): SupabaseClient {
   })
   return client
 }
+
+let adminClient: SupabaseClient | null = null
+
+/**
+ * Supabase client for the admin area: keeps the login session in this
+ * browser (its own storage key) and refreshes it automatically.
+ */
+export function getAdminSupabase(): SupabaseClient {
+  if (!url || !key) {
+    throw new Error('Supabase non configurato: mancano VITE_SUPABASE_URL / VITE_SUPABASE_PUBLISHABLE_KEY')
+  }
+  adminClient ??= createClient(url, key, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'pv-area-riservata' },
+  })
+  return adminClient
+}

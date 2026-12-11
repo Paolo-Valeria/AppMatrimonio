@@ -1,5 +1,4 @@
 import { mountPage } from '../app/mountPage'
-import { PagePlaceholder } from '../components/ui/PagePlaceholder'
-import { gallery } from '../content/wedding'
+import { GalleryPage } from '../features/gallery/GalleryPage'
 
-mountPage(() => <PagePlaceholder title={gallery.title} note="Galleria condivisa — in arrivo." />)
+mountPage(GalleryPage)
